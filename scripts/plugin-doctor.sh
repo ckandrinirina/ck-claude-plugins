@@ -528,6 +528,18 @@ check_shared_plan() {
   else row "shared copy" "fidelity rules in ck-oneshot builder-contract.md differ from ck-code-lite design-system.md" ERROR; fi
 }
 
+# ck-tools design-brief writes the same Claude Design brief as ck-code-lite's design BRIEF mode:
+# its template block (§ 8 above all) is what the builders extract, so the two must not drift.
+check_shared_brief() {
+  local plugin="$1" lite="ck-code-lite/skills/design/references/design-brief.md"
+  local tools="ck-tools/skills/design-brief/references/brief-template.md" b='/^```markdown$/,/^```$/p'
+  case "$plugin" in ck-code-lite|ck-tools) ;; *) return 0 ;; esac
+  [ -f "$lite" ] && [ -f "$tools" ] || return 0
+  if [ -n "$(sed -n "$b" "$lite")" ] && [ "$(sed -n "$b" "$lite")" = "$(sed -n "$b" "$tools")" ]; then
+    row "shared copy" "design brief template identical in ck-code-lite and ck-tools" OK
+  else row "shared copy" "design brief template in ck-tools design-brief differs from ck-code-lite's" ERROR; fi
+}
+
 check_skill_interop() {
   local plugin="$1" res
   res=$(PLUGIN="$plugin" CONTRACT="$CONTRACT_PLUGIN" python3 - <<'PY'
@@ -643,6 +655,7 @@ for plugin in "${PLUGINS[@]}"; do
   check_shared_reporter "$plugin"
   check_shared_mods    "$plugin"
   check_shared_plan    "$plugin"
+  check_shared_brief   "$plugin"
   check_weight         "$plugin"
   echo
 done
