@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "1.5.0",
+      "softwareVersion": "1.6.0",
       "dateModified": "2026-11-27",
       "isAccessibleForFree": true,
       "offers": {
@@ -124,7 +124,7 @@
         <div class="crumb"><a href="index.html">ck/plugins</a> <span>/</span> <span style="color:var(--clay)">ck-oneshot</span></div>
         <span class="eyebrow">The first version, in one run</span>
         <h1>Docs in. A working project out.</h1>
-        <p class="lede">Point it at a spec, a PRD, an architecture note, an API description or a short idea. It reads everything with parallel agents, fixes every shared contract in <strong style="color:var(--text)">one blueprint</strong>, asks you <strong style="color:var(--text)">once</strong>, builds in wide waves with a model chosen per unit, then checks that the project <strong style="color:var(--text)">installs, typechecks, builds, lints and boots</strong>. Fast first, careful later: the tests come afterwards, in ck-code-lite.</p>
+        <p class="lede">Point it at a spec, a PRD, an architecture note, an API description or a short idea. It reads everything with parallel agents, fixes every shared contract in <strong style="color:var(--text)">one blueprint</strong>, asks you <strong style="color:var(--text)">once</strong>, builds in wide waves with a model chosen per unit, then checks that the project <strong style="color:var(--text)">installs, typechecks, builds, lints, passes its essential tests and boots</strong>. Fast first, with a safety net: unit tests only where logic can break, 3&ndash;5 e2e journeys run once at the end, no integration suites.</p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#install">Install ck-oneshot
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -208,11 +208,11 @@
             <tbody>
               <tr><td>1 Intake</td><td>Refuses an existing codebase, collects the documents</td><td>orchestrator</td></tr>
               <tr><td>2 Digest</td><td>One <code>doc-reader</code> per document, plus a <code>researcher</code> pinning current versions and idioms &mdash; all in one message, each writing to a file</td><td>Haiku subagents</td></tr>
-              <tr><td>3 Blueprint</td><td>Stack, folder structure, <strong style="color:var(--text)">contracts</strong> (types, schema, routes, env, props), units that each own their files, a model tier per unit, the waves &mdash; only the gate summary comes back</td><td><code>blueprinter</code> subagent (your model)</td></tr>
+              <tr><td>3 Blueprint</td><td>Stack, folder structure, <strong style="color:var(--text)">contracts</strong> (types, schema, routes, env, props), units that each own their files, a model tier per unit, which units get an essential test and the e2e journeys, the waves &mdash; only the gate summary comes back</td><td><code>blueprinter</code> subagent (your model)</td></tr>
               <tr><td>4 Gate</td><td>The <strong style="color:var(--text)">only</strong> question of the run: Proceed / Adjust / Cancel, plus real gaps in the documents</td><td>you</td></tr>
-              <tr><td>5 Wave 0</td><td>One agent scaffolds, installs every pinned dependency once, writes every contract and the app entry</td><td>one subagent</td></tr>
-              <tr><td>6 Waves</td><td>Up to 8 (16 with <code>--workflow</code>) <code>unit-builder</code>s at once, in the same checkout, with no Bash; one verify per wave, errors routed to the owning unit&rsquo;s <code>fixer</code></td><td>Haiku / Sonnet / Opus per unit</td></tr>
-              <tr><td>7 Verify</td><td>Clean install, typecheck, build, lint (errors only), boot smoke, a <code>spec-checker</code> tracing every requirement to <code>file:line</code>, fix rounds</td><td>subagents + <code>ck-shot</code></td></tr>
+              <tr><td>5 Wave 0</td><td>One agent scaffolds, installs every pinned dependency once, writes every contract and the app entry, the test runner and the e2e config</td><td>one subagent</td></tr>
+              <tr><td>6 Waves</td><td>Up to 8 (16 with <code>--workflow</code>) <code>unit-builder</code>s at once, in the same checkout, with no Bash, each writing its own essential tests; one verify per wave (unit tests included), errors routed to the owning unit&rsquo;s <code>fixer</code></td><td>Haiku / Sonnet / Opus per unit</td></tr>
+              <tr><td>7 Verify</td><td>Clean install, typecheck, build, lint (errors only), unit tests, boot smoke, the e2e journeys once, a <code>spec-checker</code> tracing every requirement to <code>file:line</code>, fix rounds</td><td>subagents + <code>ck-shot</code></td></tr>
               <tr><td>8 Hand-over</td><td><code>tasks/PLAN.md</code> and <code>docs/ARCHITECTURE.md</code> in ck-code-lite&rsquo;s format, one commit per wave, never pushed</td><td>orchestrator</td></tr>
             </tbody>
           </table>
@@ -299,7 +299,7 @@
               <tr><td>Triage</td><td>One Haiku <code>issue-scout</code> per issue, all at once: kind, verdict (<code>ready</code>, <code>needs-info</code>, <code>too-big</code>, <code>duplicate</code>, <code>not-code</code>, <code>sensitive</code>), files, acceptance criteria, model tier.</td></tr>
               <tr><td>Gate</td><td>The one question: the issue table, plus which <code>sensitive</code> issues to build. Two issues on the same file go to different waves.</td></tr>
               <tr><td>Baseline</td><td>Install, typecheck, build, lint and the project&rsquo;s own tests before any change &mdash; what already fails shows as <code>KNOWN</code> later and is never blamed on the fixes.</td></tr>
-              <tr><td>Waves</td><td>The same no-Bash builders, a verify with tests after each wave, fixers for new errors only, one commit per wave naming the issues. With a cached Claude Design, every UI fix follows its cards and a card review runs at the end; an issue that contradicts the design is built only when you tick it.</td></tr>
+              <tr><td>Waves</td><td>The same no-Bash builders, a regression unit test for each logic fix, a verify with tests after each wave, fixers for new errors only, one commit per wave naming the issues. With a cached Claude Design, every UI fix follows its cards and a card review runs at the end; an issue that contradicts the design is built only when you tick it.</td></tr>
               <tr><td>Finish</td><td>Final verify and boot check, the run directory removed, a report with the PR body lines (<code>Fixes #12</code>). Never pushes, opens a PR or closes an issue.</td></tr>
             </tbody>
           </table>
@@ -330,7 +330,7 @@
         </div>
         <div class="callout reveal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-          <p>Every built unit is <code>done</code> with a note saying it was verified by typecheck, build, lint and boot, <strong style="color:var(--text)">not by tests</strong>. Wave 0 installs a test runner and one smoke test, so <a href="ck-code-lite.html">ck-code-lite</a>&rsquo;s test-first loop works from the first change.</p>
+          <p>Every built unit is <code>done</code> with a note saying how it was verified: typecheck, build, lint and boot, plus <strong style="color:var(--text)">its essential unit tests</strong> where it has logic, or the e2e journeys for the e2e unit. <code>## Commands</code> carries <code>test</code> and <code>test-e2e</code>, so <a href="ck-code-lite.html">ck-code-lite</a>&rsquo;s test-first loop works from the first change.</p>
         </div>
       </div>
     </section>
