@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "1.4.1",
+      "softwareVersion": "1.5.0",
       "dateModified": "2026-11-27",
       "isAccessibleForFree": true,
       "offers": {
@@ -151,7 +151,7 @@
         </div>
         <div class="callout reveal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <p>ck-oneshot is for a <strong style="color:var(--text)">new project in an empty folder</strong>. It refuses an existing codebase &mdash; that is <code>/ck-code-lite:start</code>&rsquo;s job. Run it again in the same folder to resume a run that stopped: every phase and every wave leaves a mark, and nothing finished is redone.</p>
+          <p>ck-oneshot is for a <strong style="color:var(--text)">new project in an empty folder</strong>. It refuses an existing codebase &mdash; that is <code>/ck-code-lite:start</code>&rsquo;s job. Run it again in the same folder to resume a run that stopped: every phase and every wave leaves a mark, and nothing finished is redone. After each committed wave a safe-point line lets a long run go on in a fresh session (<code>/clear</code>, then the same command), and once a turn&rsquo;s builders have finished the mod compacts the session on its own.</p>
         </div>
       </div>
     </section>
@@ -367,7 +367,7 @@
         </div>
         <div class="callout reveal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <p><code>/plugin</code> &rarr; ck-oneshot &rarr; configure: <code>cost_guard</code> (on) and <code>update_check</code> (on). Alongside them the plugin keeps ck-code-lite&rsquo;s cost guard, writes no AI attribution into a run&rsquo;s commits, and tells you when the marketplace serves a newer version.</p>
+          <p><code>/plugin</code> &rarr; ck-oneshot &rarr; configure: <code>cost_guard</code> (on), <code>compact_after_waves</code> (on) and <code>update_check</code> (on). Alongside them the plugin keeps ck-code-lite&rsquo;s cost guard, writes no AI attribution into a run&rsquo;s commits, and tells you when the marketplace serves a newer version.</p>
         </div>
         <div class="callout reveal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
