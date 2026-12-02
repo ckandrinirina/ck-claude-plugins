@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "1.6.0",
+      "softwareVersion": "1.7.0",
       "dateModified": "2026-11-27",
       "isAccessibleForFree": true,
       "offers": {
@@ -166,7 +166,7 @@
         <div class="skills">
           <article class="skill reveal">
             <div class="skill__top"><span class="skill__name">shot</span><span class="skill__when">// when: a new project should exist by the end of the run</span></div>
-            <p>Reads every document it finds &mdash; <code>*.md</code>, <code>docs/</code>, <code>spec/</code>, <code>design/</code>, PDFs &mdash; or only the ones you name, or a one-line idea. <code>--yes</code> skips the one question and takes every recommendation, for headless runs. <code>--workflow</code> runs each wave as a resumable dynamic workflow and is offered at 20 units or more. <code>--team</code> lets agent teams settle an open cross-layer contract before anything is built. Already designed it in Claude Design? Put the <code>claude.ai/design</code> link (or the <code>claude.ai/artifact</code> link of a moved project) in the arguments or in any doc: the shot caches it into <code>docs/design-system/</code> before the blueprint, maps each UI unit to its cards, writes the tokens once, and builders port the cards exactly.</p>
+            <p>Reads every document it finds &mdash; <code>*.md</code>, <code>docs/</code>, <code>spec/</code>, <code>design/</code>, PDFs &mdash; or only the ones you name, or a one-line idea. <code>--yes</code> skips the one question and takes every recommendation, for headless runs. <code>--workflow</code> runs each wave as a resumable dynamic workflow and is offered at 20 units or more. <code>--team</code> lets agent teams settle an open cross-layer contract before anything is built. Already designed it in Claude Design? Put the <code>claude.ai/design</code> link (or the <code>claude.ai/artifact</code> link of a moved project) in the arguments or in any doc: the shot caches it into <code>_ck-code-lite/docs/design-system/</code> before the blueprint, maps each UI unit to its cards, writes the tokens once, and builders port the cards exactly.</p>
             <div class="snippet"><code><span class="pr">$</span> /ck-oneshot:shot docs/prd.md docs/api.yaml</code>
               <button class="copy-btn" data-copy="/ck-oneshot:shot docs/prd.md docs/api.yaml" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
             </div>
@@ -213,7 +213,7 @@
               <tr><td>5 Wave 0</td><td>One agent scaffolds, installs every pinned dependency once, writes every contract and the app entry, the test runner and the e2e config</td><td>one subagent</td></tr>
               <tr><td>6 Waves</td><td>Up to 8 (16 with <code>--workflow</code>) <code>unit-builder</code>s at once, in the same checkout, with no Bash, each writing its own essential tests; one verify per wave (unit tests included), errors routed to the owning unit&rsquo;s <code>fixer</code></td><td>Haiku / Sonnet / Opus per unit</td></tr>
               <tr><td>7 Verify</td><td>Clean install, typecheck, build, lint (errors only), unit tests, boot smoke, the e2e journeys once, a <code>spec-checker</code> tracing every requirement to <code>file:line</code>, fix rounds</td><td>subagents + <code>ck-shot</code></td></tr>
-              <tr><td>8 Hand-over</td><td><code>tasks/PLAN.md</code> and <code>docs/ARCHITECTURE.md</code> in ck-code-lite&rsquo;s format, one commit per wave, never pushed</td><td>orchestrator</td></tr>
+              <tr><td>8 Hand-over</td><td><code>_ck-code-lite/tasks/PLAN.md</code> and <code>_ck-code-lite/docs/ARCHITECTURE.md</code> in ck-code-lite&rsquo;s format, one commit per wave, never pushed</td><td>orchestrator</td></tr>
             </tbody>
           </table>
         </div>
@@ -295,7 +295,7 @@
           <table>
             <thead><tr><th>Phase</th><th>What happens</th></tr></thead>
             <tbody>
-              <tr><td>Start</td><td>Refuses a ck-code project, a dirty tree or a live run. A ck-code-lite project keeps its <code>tasks/PLAN.md</code>; any other repo gets a run plan. A new <code>ck-oneshot/issues-&lt;date&gt;</code> branch when you are on the default branch.</td></tr>
+              <tr><td>Start</td><td>Refuses a ck-code project, a dirty tree or a live run. A ck-code-lite project keeps its <code>_ck-code-lite/tasks/PLAN.md</code>; any other repo gets a run plan. A new <code>ck-oneshot/issues-&lt;date&gt;</code> branch when you are on the default branch.</td></tr>
               <tr><td>Triage</td><td>One Haiku <code>issue-scout</code> per issue, all at once: kind, verdict (<code>ready</code>, <code>needs-info</code>, <code>too-big</code>, <code>duplicate</code>, <code>not-code</code>, <code>sensitive</code>), files, acceptance criteria, model tier.</td></tr>
               <tr><td>Gate</td><td>The one question: the issue table, plus which <code>sensitive</code> issues to build. Two issues on the same file go to different waves.</td></tr>
               <tr><td>Baseline</td><td>Install, typecheck, build, lint and the project&rsquo;s own tests before any change &mdash; what already fails shows as <code>KNOWN</code> later and is never blamed on the fixes.</td></tr>
