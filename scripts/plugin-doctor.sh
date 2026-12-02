@@ -521,11 +521,14 @@ check_shared_plan() {
     row "shared copy" "cost guard identical in ck-code-lite and ck-oneshot" OK
   else row "shared copy" "cost guard in ck-oneshot/hooks/mod/logic.ts differs from ck-code-lite's" ERROR; fi
   # one-shot builders port Claude Design cards under lite's five fidelity rules, word for word
+  # (they live in builder-contract-design.md since ck-oneshot 2.0: read only by a UI unit of a design run)
   g='/^1\. \*\*The card is the spec/,/told that path looks odd\./p'
+  local bc="ck-oneshot/skills/shot/references/builder-contract-design.md"
+  [ -f "$bc" ] || bc="ck-oneshot/skills/shot/references/builder-contract.md"
   if [ -n "$(sed -n "$g" ck-code-lite/references/design-system.md)" ] && \
-     [ "$(sed -n "$g" ck-code-lite/references/design-system.md)" = "$(sed -n "$g" ck-oneshot/skills/shot/references/builder-contract.md)" ]; then
+     [ "$(sed -n "$g" ck-code-lite/references/design-system.md)" = "$(sed -n "$g" "$bc")" ]; then
     row "shared copy" "fidelity rules identical in ck-code-lite and ck-oneshot" OK
-  else row "shared copy" "fidelity rules in ck-oneshot builder-contract.md differ from ck-code-lite design-system.md" ERROR; fi
+  else row "shared copy" "fidelity rules in ck-oneshot ${bc##*/} differ from ck-code-lite design-system.md" ERROR; fi
 }
 
 # ck-tools design-brief writes the same Claude Design brief as ck-code-lite's design BRIEF mode:
