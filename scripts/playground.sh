@@ -14,13 +14,14 @@
 # auto-approves edits inside the project. There is no permission-bypass mode.
 #
 # Usage:
-#   scripts/playground.sh reset <code|lite|shot|brief|all>   # recreate from the fixture, one baseline commit
-#   scripts/playground.sh run <code|lite|shot|shot-lite|shot-code|brief> <prompt>
+#   scripts/playground.sh reset <code|lite|shot|brief|pentest|all>   # recreate from the fixture, one baseline commit
+#   scripts/playground.sh run <code|lite|shot|shot-lite|shot-code|brief|pentest> <prompt>
 #                                                      # claude -p in the project, log to playground/logs/
 #   scripts/playground.sh status [code|lite|shot]      # branches, recent commits, dirty files
 #
 # shot-lite and shot-code run ck-code-lite or ck-code in the ck-oneshot project (the take-over
-# check). brief runs ck-tools (design-brief) on the shot fixture's documents.
+# check). brief runs ck-tools (design-brief) on the shot fixture's documents; pentest runs
+# ck-tools (pentest) on playground/fixture-pentest/, a notes web app with planted vulnerabilities.
 #
 # Env: PLAYGROUND_MODEL (optional --model), PLAYGROUND_MAX_TURNS (default 60),
 #      (PLAYGROUND_UNSAFE is gone: the sandbox's registry allowlist covers what it was for.)
@@ -40,7 +41,8 @@ resolve() {
     shot-lite) PROJECT="$PG/ck-shot-demo"; PLUGIN="$ROOT/ck-code-lite"; FIXTURE="$PG/fixture-shot" ;;
     shot-code) PROJECT="$PG/ck-shot-demo"; PLUGIN="$ROOT/ck-code";      FIXTURE="$PG/fixture-shot" ;;
     brief) PROJECT="$PG/ck-brief-demo"; PLUGIN="$ROOT/ck-tools";     FIXTURE="$PG/fixture-shot" ;;
-    *) die "unknown project '$1' (expected code, lite, shot, shot-lite, shot-code or brief)" ;;
+    pentest) PROJECT="$PG/ck-pentest-demo"; PLUGIN="$ROOT/ck-tools"; FIXTURE="$PG/fixture-pentest" ;;
+    *) die "unknown project '$1' (expected code, lite, shot, shot-lite, shot-code, brief or pentest)" ;;
   esac
   [ -f "$PLUGIN/.claude-plugin/plugin.json" ] || die "no plugin at $PLUGIN"
 }
