@@ -401,6 +401,19 @@ git -C /Users/admin/Dev/ck-claude-plugins push origin main
 The changelog page reads the plugins' CHANGELOGs at run time and `sitemap.xml` `lastmod` is
 stamped by the deploy workflow, so neither needs a hand edit.
 
+### 4.7 Update the local installs (every release, last step)
+
+After 4.5 has confirmed the published manifest, bring this machine's installs to the new
+version — user scope and every project-scoped install:
+
+```bash
+scripts/update-local-plugins.sh <plugin> [<plugin> ...]
+```
+
+Pass every plugin released in this run. Report each `→ plugin [scope] from old` line and its
+result; a failure doesn't undo the release, but say so. Running sessions need a restart (or
+`/reload-plugins`) to load the new version.
+
 ## RULES
 
 - **Never release while `plugin-doctor.sh` reports an ERROR** (Phase 3.0) — every check in it exists because that defect already shipped once. An unquoted `": "` in a `description:` silently drops the entire frontmatter and the skill registers as nothing.
@@ -409,6 +422,7 @@ stamped by the deploy workflow, so neither needs a hand edit.
 - **Always update marketplace.json ref** for every version bump of a github-sourced plugin — `ck-code-lite`, `ck-tools`, `ck-oneshot` (Phase 4.5) — a stale ref silently serves an old version to all users.
 - **Never push a marketplace ref before its tag and Release exist** (Phase 4.5 follows 4.4) — a ref pointing at a missing tag breaks `/plugin install` for every user of the public marketplace.
 - **Always sync the site** (`site/`) after every plugin release (Phase 4.6) — version, the plugin page, the index card; the owner asked for it on every update.
+- **Always update the local installs** after every release (Phase 4.7) — the owner wants this machine on the new version right away.
 - **Always update CHANGELOG.md** for every release (Phase 4.3.2) — one entry per version, Keep a Changelog format.
 - **Always update README.md** when adding a new skill or changing an existing skill's purpose (Phase 4.3.3) — undocumented skills are invisible to users.
 - **Always update `migrate` and the version gate on any architecture-layout change** (Phase 2.4) — a `design` change that alters the doc folder/file structure must ship the matching migration (`migrate`, plus `design sync`) and a `LAYOUT` bump in the same release, or existing projects can never upgrade.
