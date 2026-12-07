@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "8.1.0",
+      "softwareVersion": "8.2.0",
       "dateModified": "2026-10-16",
       "isAccessibleForFree": true,
       "offers": {
@@ -226,7 +226,7 @@
         <div class="fgrid">
           <div class="fcard reveal"><h3>Automatic architecture docs</h3><p>Split markdown in <code>_ck-code/docs/architecture/</code> — overview, folder structure, tech stack, configuration, dev guide and <code>_shared.md</code>, plus one self-contained doc per feature covering its components, APIs and data.</p></div>
           <div class="fcard reveal"><h3>Epic &amp; story planning</h3><p>Stories sized S/M so one agent finishes each in a pass, with explicit dependency graphs in <code>_ck-code/tasks/</code>.</p></div>
-          <div class="fcard reveal"><h3>TDD where it pays</h3><p>Red/green/refactor for every rule, validation, permission, state change and bug fix. Static UI, copy and wiring are checked by review instead of a unit test, and end-to-end specs cover 3–5 critical journeys: fewer, stronger tests.</p></div>
+          <div class="fcard reveal"><h3>TDD where it pays</h3><p>Red/green/refactor for every rule, validation, permission, state change and bug fix. Static UI, copy and wiring are checked by review instead of a unit test, and end-to-end specs cover 3–5 critical journeys: fewer, stronger tests. A test file that already passed on the exact code is never run again — not by the background run, not at the PR.</p></div>
           <div class="fcard reveal"><h3>SOLID checks</h3><p>Every implementation is reviewed against single-responsibility, open/closed, Liskov, interface-segregation and dependency-inversion.</p></div>
           <div class="fcard reveal"><h3>Project-tailored experts</h3><p>Auto-generated per-project expert and language-guide skills, researched via context7 for current best practices. They link your architecture docs instead of copying them, and <code>--refresh</code> keeps them in step with your stack.</p></div>
           <div class="fcard reveal"><h3>Parallel multi-story builds</h3><p>Implement unblocked stories at once in isolated git worktrees, with conflict analysis before merge. Gitignored config such as <code>.env</code> reaches each worktree through <code>.worktreeinclude</code>. Merged worktrees are removed as they land, and a kept one sheds its rebuildable build output through <code>ck-reclaim</code>, so a multi-GB Tauri <code>target/</code> never piles up per story.</p></div>
