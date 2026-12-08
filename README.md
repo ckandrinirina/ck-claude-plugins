@@ -1,6 +1,6 @@
 # CK Claude Plugins
 
-> Open-source plugins for [Claude Code](https://www.anthropic.com/claude-code) that keep AI-assisted software engineering grounded in your real design.
+> Plugins for [Claude Code](https://www.anthropic.com/claude-code) that keep AI-assisted software engineering grounded in your real design.
 
 **📖 Documentation:** **https://ckandrinirina.github.io/ck-claude-plugins/**
 
@@ -46,4 +46,4 @@ The site under [`site/`](./site) is a static, no-framework page deployed to GitH
 
 ## License
 
-MIT © ckandrinirina
+Proprietary © 2026 ckandrinirina. All rights reserved. You may install and use the plugins for free; modifying, forking for redistribution or republishing them needs written permission. See [`LICENSE`](./LICENSE). Versions released before this license remain under MIT.

@@ -32,7 +32,7 @@
   <text x="78" y="416" font-family="'Schibsted Grotesk', sans-serif" font-weight="800" font-size="86" fill="url(#clay)" letter-spacing="-2">stay on spec.</text>
 
   <!-- subline -->
-  <text x="80" y="486" font-family="'Hanken Grotesk', sans-serif" font-weight="500" font-size="30" fill="#9b938a">Two open-source plugins for Claude Code · spec-driven workflow + utility toolkit</text>
+  <text x="80" y="486" font-family="'Hanken Grotesk', sans-serif" font-weight="500" font-size="30" fill="#9b938a">Free plugins for Claude Code · spec-driven workflow + utility toolkit</text>
 
   <!-- chips -->
   <g font-family="'JetBrains Mono', monospace" font-size="24" font-weight="500">
@@ -40,6 +40,6 @@
     <text x="169" y="560" text-anchor="middle" fill="#e0734e">ck-code</text>
     <rect x="274" y="528" width="178" height="50" rx="25" fill="none" stroke="#e0734e" stroke-opacity="0.5"/>
     <text x="363" y="560" text-anchor="middle" fill="#e0734e">ck-tools</text>
-    <text x="486" y="560" fill="#6f685e">MIT · free · for Claude Code</text>
+    <text x="486" y="560" fill="#6f685e">free · for Claude Code</text>
   </g>
 </svg>
