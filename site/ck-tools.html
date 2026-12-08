@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "3.0.2",
+      "softwareVersion": "3.1.0",
       "dateModified": "2026-10-16",
       "isAccessibleForFree": true,
       "offers": {
@@ -209,6 +209,13 @@
             </div>
           </article>
           <article class="skill reveal">
+            <div class="skill__top"><span class="skill__name">architect</span><span class="skill__when">// when: you have an idea or rough notes and want a spec and architecture a builder can run</span></div>
+            <p>Turns an idea, notes or existing docs into <code>docs/spec.md</code> — requirement IDs with Given/When/Then criteria, typed entities, interfaces, key journeys, out of scope — and <code>docs/architecture.md</code> — a stack with versions looked up in the registries, components, data model, typed contracts, security, testing and decisions with reasons. At most two question rounds, then a 100-point readiness audit that fixes the gaps before it prints the <code>/ck-oneshot:shot</code> line. <code>--review</code> audits and fixes docs you already have.</p>
+            <div class="snippet"><code><span class="pr">$</span> /ck-tools:architect "a booking app for small gyms"</code>
+              <button class="copy-btn" data-copy='/ck-tools:architect "a booking app for small gyms"' aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+          </article>
+          <article class="skill reveal">
             <div class="skill__top"><span class="skill__name">design-brief</span><span class="skill__when">// when: the specs are written and the UI should be designed first</span></div>
             <p>Finds the specs already in the repo — PRD, spec, idea, architecture notes, BMAD or ck-code docs — confirms what it understood in one question round and writes <code>docs/design-brief.md</code>, a prompt to paste into Claude Design. Then prints the <code>/ck-oneshot:shot</code> line that builds from the finished design link.</p>
             <div class="snippet"><code><span class="pr">$</span> /ck-tools:design-brief docs/prd.md</code>
@@ -288,6 +295,7 @@
               <tr><td><code>/ck-tools:review-guide</code></td><td>Guided, resumable review of a large PR, branch, commit range or <code>--staged</code> diff in small ordered steps. Flags: <code>--resume</code>, <code>--lang</code>.</td></tr>
               <tr><td><code>/ck-tools:understand</code></td><td>Explain a file, codebase, spec, diff, error, config, command or concept step by step, in your language. Flags: <code>--quick</code>, <code>--deep</code>, <code>--lang</code>.</td></tr>
               <tr><td><code>/ck-tools:pentest</code></td><td>Attack, prove and fix the security holes in the current repo's app, against a local app or a staging host you confirm. Flags: <code>--report-only</code>, <code>--fix</code>, <code>--resume</code>, <code>--class &lt;name&gt;</code>.</td></tr>
+              <tr><td><code>/ck-tools:architect</code></td><td>Write a build-ready <code>docs/spec.md</code> and <code>docs/architecture.md</code> from an idea or existing docs, audit them for readiness and fix the gaps, then print the <code>/ck-oneshot:shot</code> hand-off. Flags: <code>--review</code>, <code>--yes</code>.</td></tr>
               <tr><td><code>/ck-tools:design-brief</code></td><td>Write a Claude Design brief from the specs found in the repo (or the paths or idea you give), copy it to the clipboard and print the <code>/ck-oneshot:shot</code> hand-off. Flag: <code>--yes</code>.</td></tr>
             </tbody>
           </table>
