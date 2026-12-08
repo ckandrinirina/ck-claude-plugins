@@ -42,6 +42,7 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/ckandrinirina/ck-code-lite/main/CHANGELOG.md -o _site/ck-code-lite-changelog.md
           curl -fsSL https://raw.githubusercontent.com/ckandrinirina/ck-oneshot/main/CHANGELOG.md   -o _site/ck-oneshot-changelog.md
           curl -fsSL https://raw.githubusercontent.com/ckandrinirina/ck-tools/main/CHANGELOG.md     -o _site/ck-tools-changelog.md
+          curl -fsSL https://raw.githubusercontent.com/ckandrinirina/ck-unity/main/CHANGELOG.md     -o _site/ck-unity-changelog.md
           # Each sitemap <lastmod> is the page's last commit; the changelog page is rebuilt
           # from the plugin repos on every deploy, so it takes today's date
           today=$(date -u +%F)

@@ -253,6 +253,7 @@ html[data-theme='light'] .terminal__bar .tdot { background: #d9d1c4; }
 /* ---- Plugin split cards ---- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .split--3 { grid-template-columns: repeat(3, 1fr); }
+.split > .pcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pcard {
   position: relative; border: 1px solid var(--line); border-radius: var(--radius);
   background: linear-gradient(180deg, var(--card), var(--bg-soft));
