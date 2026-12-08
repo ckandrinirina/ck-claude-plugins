@@ -4,7 +4,7 @@
 
 **📖 Documentation:** **https://ckandrinirina.github.io/ck-claude-plugins/**
 
-This repository hosts **`ck-marketplace`**, the Claude Code marketplace for four plugins:
+This repository hosts **`ck-marketplace`**, the Claude Code marketplace for five plugins:
 
 | Plugin | What it does | Docs |
 |---|---|---|
@@ -12,8 +12,9 @@ This repository hosts **`ck-marketplace`**, the Claude Code marketplace for four
 | **[ck-code-lite](https://ckandrinirina.github.io/ck-claude-plugins/ck-code-lite.html)** | The same workflow trimmed to four skills and two files: `start` (architecture + flat plan), `build` (failing test first, isolated QA, manual sign-off), `ship` (commit + PR), `design` (optional Claude Design hand-off). No epics, no generators. | [ck-code-lite repo](https://github.com/ckandrinirina/ck-code-lite) |
 | **[ck-oneshot](https://ckandrinirina.github.io/ck-claude-plugins/ck-oneshot.html)** | Builds the first version of a new project in one run from your documents: parallel doc readers, one blueprint, one question, waves of parallel unit builders with a model per unit, verified by install, typecheck, build, lint and a boot smoke, then handed over in ck-code-lite's layout. `shot` (+ `report`). | [ck-oneshot repo](https://github.com/ckandrinirina/ck-oneshot) |
 | **[ck-tools](https://ckandrinirina.github.io/ck-claude-plugins/ck-tools.html)** | Utility toolkit: `deliver` (commit + PR), `implement` (on-the-go stories), `dependency-upgrade`, `gh-issue`, `release-prep`, `showcase`, `bmad-guide` (orientation for BMAD Method projects). | [ck-tools repo](https://github.com/ckandrinirina/ck-tools) |
+| **[ck-unity](https://ckandrinirina.github.io/ck-claude-plugins/ck-unity.html)** | Unity companion: `setup` picks and installs the Editor bridge for your Unity version (Unity's official plugin on Unity 6+), writes the Unity rules into CLAUDE.md and wires git, Smart Merge and LFS; `ck-unity` runs EditMode/PlayMode tests and compile checks headless for the workflow plugins; hooks keep scenes, prefabs and `.meta` files out of hand edits. `doctor` checks it all. | [ck-unity repo](https://github.com/ckandrinirina/ck-unity) |
 
-`ck-code` delivers features; `ck-oneshot` builds a first version and hands over to `ck-code-lite`; `ck-tools` handles the surrounding work. They're built to coexist without overlapping.
+`ck-code` delivers features; `ck-oneshot` builds a first version and hands over to `ck-code-lite`; `ck-tools` handles the surrounding work; `ck-unity` adds Unity to any of them. They're built to coexist without overlapping.
 
 **`ck-code` or `ck-code-lite`?** They are alternatives, not companions — enable one per project. Start with `ck-code-lite` to get an app working; move to `ck-code` when the task list outgrows a single file or more than one person is planning the work. Moving up is one command — `/ck-code:migrate` converts a lite project's plan and architecture doc to the full layout in a single revertable commit.
 
@@ -28,6 +29,7 @@ This repository hosts **`ck-marketplace`**, the Claude Code marketplace for four
 /plugin install ck-code-lite@ck-marketplace
 /plugin install ck-oneshot@ck-marketplace
 /plugin install ck-tools@ck-marketplace
+/plugin install ck-unity@ck-marketplace   # in a Unity project, next to a workflow plugin
 ```
 
 Restart your Claude Code session, then enable a plugin per project in its `.claude/settings.json`:

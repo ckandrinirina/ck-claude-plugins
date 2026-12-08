@@ -6,6 +6,7 @@
 /ck-code-lite/
 /ck-tools/
 /ck-oneshot/
+/ck-unity/
 
 # Machine-local Claude Code settings
 .claude/settings.local.json
@@ -15,6 +16,7 @@
 /site/ck-code-lite-changelog.md
 /site/ck-tools-changelog.md
 /site/ck-oneshot-changelog.md
+/site/ck-unity-changelog.md
 
 # Playground test projects (own git repos, recreated by scripts/playground.sh)
 /playground/ck-*-demo/
