@@ -23,7 +23,7 @@ for a in "$@"; do
     *) PLUGINS+=("$a") ;;
   esac
 done
-[ ${#PLUGINS[@]} -eq 0 ] && PLUGINS=(ck-code ck-code-lite ck-tools ck-oneshot)
+[ ${#PLUGINS[@]} -eq 0 ] && PLUGINS=(ck-code ck-code-lite ck-tools ck-oneshot ck-unity)
 
 # Almost every check below shells out to python3; without it they would read empty
 # output as a pass. A release gate must fail loudly, never silently degrade.
@@ -300,6 +300,16 @@ check_manifest() {
   command -v claude >/dev/null 2>&1 || { row "manifest" "claude CLI not on PATH — skipped" WARN; return 0; }
   if out=$(claude plugin validate "./$plugin" --strict 2>&1); then
     row "manifest" "validate --strict clean" OK
+    return 0
+  fi
+  # Claude Code ≥ 2.1.33x warns that the claude.ai catalog refuses a bin/ folder. Every ck plugin
+  # ships its scripts in bin/ (Claude Code loads it and puts it on PATH), and none is published to
+  # that catalog, so that one warning alone is a WARN. Any other strict warning still blocks.
+  local warns bins
+  warns=$(printf '%s\n' "$out" | sed '/^Plugin directory checks/,$d' | sed -n 's/^⚠ Found \([0-9]*\) warning.*/\1/p' | awk '{s+=$1} END{print s+0}')
+  bins=$(printf '%s\n' "$out" | sed '/^Plugin directory checks/,$d' | grep -c "bin: claude.ai refuses a plugin with files in its bin/ folder")
+  if [ "$warns" -gt 0 ] && [ "$warns" = "$bins" ] && ! printf '%s\n' "$out" | grep -q "✘ Found"; then
+    row "manifest" "strict clean but for the claude.ai bin/ note (Claude Code loads bin/)" WARN
   else
     row "manifest" "$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-100)" ERROR
   fi
@@ -482,10 +492,11 @@ check_shared_reporter() {
     ck-code-lite) mine="ck-code-lite/bin/ck-lite-report" ;;
     ck-tools) mine="ck-tools/bin/ck-tools-report" ;;
     ck-oneshot) mine="ck-oneshot/bin/ck-shot-report" ;;
+    ck-unity) mine="ck-unity/bin/ck-unity-report" ;;
     *) return 0 ;;
   esac
   [ -f "$mine" ] || { row "shared copy" "bug reporter $mine missing" ERROR; return 0; }
-  for f in ck-code/scripts/ck-report.sh ck-code-lite/bin/ck-lite-report ck-tools/bin/ck-tools-report ck-oneshot/bin/ck-shot-report; do
+  for f in ck-code/scripts/ck-report.sh ck-code-lite/bin/ck-lite-report ck-tools/bin/ck-tools-report ck-oneshot/bin/ck-shot-report ck-unity/bin/ck-unity-report; do
     [ -f "$f" ] || continue
     cmp -s "$mine" "$f" || { row "shared copy" "bug reporter differs from $f" ERROR; return 0; }
   done
@@ -499,7 +510,7 @@ check_shared_mods() {
   for f in update.tsx theme.ts look.tsx; do
     mine="$plugin/hooks/mod/$f"
     [ -f "$mine" ] || continue
-    for p in ck-code ck-code-lite ck-tools ck-oneshot; do
+    for p in ck-code ck-code-lite ck-tools ck-oneshot ck-unity; do
       [ "$p" != "$plugin" ] && [ -f "$p/hooks/mod/$f" ] || continue
       cmp -s "$mine" "$p/hooks/mod/$f" || { row "shared copy" "mod $f differs from $p's" ERROR; continue 2; }
     done
