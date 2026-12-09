@@ -21,3 +21,7 @@
 # Playground test projects (own git repos, recreated by scripts/playground.sh)
 /playground/ck-*-demo/
 /playground/logs/
+
+# Working data of the ck-tools social skill and marketing drafts (local, never published)
+/_ck-social/
+/marketing/

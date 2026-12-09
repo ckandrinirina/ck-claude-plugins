@@ -118,7 +118,8 @@ check_descriptions() {
   worst=$(PLUGIN="$plugin" python3 - <<'PY'
 import os, glob, re
 rows = []
-for f in sorted(glob.glob(f"{os.environ['PLUGIN']}/skills/*/SKILL.md")):
+P = os.environ['PLUGIN']
+for f in sorted(glob.glob(f"{P}/skills/*/SKILL.md")) + sorted(glob.glob(f"{P}/agents/*.md")):
     t = open(f).read()
     m = re.match(r'---\n(.*?)\n---\n', t, re.S)
     if not m:
@@ -126,7 +127,8 @@ for f in sorted(glob.glob(f"{os.environ['PLUGIN']}/skills/*/SKILL.md")):
     fm = m.group(1)
     d = re.search(r'^description:[ \t]*(.*(?:\n(?![A-Za-z][\w-]*:).*)*)', fm, re.M)
     if d:
-        rows.append((len(' '.join(d.group(1).split())), os.path.basename(os.path.dirname(f))))
+        name = os.path.basename(os.path.dirname(f)) if f.endswith('SKILL.md') else 'agent ' + os.path.basename(f)[:-3]
+        rows.append((len(' '.join(d.group(1).split())), name))
 if rows:
     n, name = max(rows)
     print(f"{n}\t{name}")
@@ -135,8 +137,8 @@ PY
   [ -z "$worst" ] && { row descriptions "none found" WARN; return; }
   local n name
   n=${worst%%$'\t'*}; name=${worst##*$'\t'}
-  if [ "$n" -gt 500 ]; then row descriptions "$name $n/500" WARN
-  else row descriptions "longest $n/500 ($name)" OK; fi
+  if [ "$n" -gt 300 ]; then row descriptions "$name $n/300" ERROR
+  else row descriptions "longest $n/300 ($name)" OK; fi
 }
 
 # A relative link that resolves to nothing is a reference the model cannot follow.

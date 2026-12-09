@@ -72,7 +72,9 @@ bug** → a comment explaining why, left open for the reporter. **needs the owne
 
 Determine what is being created or updated:
 
-`<plugin>` is one of `ck-code`, `ck-code-lite`, `ck-tools`, `ck-oneshot`, `ck-unity`.
+`<plugin>` is one of `ck-code`, `ck-code-lite`, `ck-tools`, `ck-oneshot`, `ck-unity`. Every path
+and command in this skill is relative to the root of this repo (`git rev-parse --show-toplevel`);
+run them from there. Each plugin folder is its own git repo, ignored by the root one.
 
 | Target type | Path |
 |---|---|
@@ -87,7 +89,7 @@ two or more do. Never duplicate the same contract into several skills' `referenc
 If `$ARGUMENTS` is provided, locate existing files:
 
 ```bash
-find /Users/admin/Dev/ck-claude-plugins -name "*.md" | grep -i "$ARGUMENTS"
+find "$(git rev-parse --show-toplevel)" -name "*.md" | grep -i "$ARGUMENTS"
 ```
 
 ### 1.2 Read Existing (Edit Mode)
@@ -194,11 +196,11 @@ cost-guard change: copy it into ck-oneshot and release ck-oneshot right after ck
 ### 3.0 Run the plugin doctor (hard gate, run first)
 
 ```bash
-/Users/admin/Dev/ck-claude-plugins/scripts/plugin-doctor.sh <plugin>
+scripts/plugin-doctor.sh <plugin>
 ```
 
 It reports, per plugin: frontmatter that does not parse, a frontmatter `name:` that
-disagrees with its folder, descriptions over 500 chars, broken relative links, shell
+disagrees with its folder, skill or agent descriptions over 300 chars, broken relative links, shell
 syntax errors, invalid JSON, `session-start.sh`'s layout constant drifting from
 `version-gate.md`, a `marketplace.json` ref that lags the plugin's own version, and (WARN)
 a SKILL.md or agent file that grew more than 10 % since the plugin's last tag. Every call pays
@@ -222,7 +224,9 @@ doctor rather than weakening the check.
 
 Run these checks before marking the skill ready. Fix every issue found.
 
-1. **Description ≤ 500 chars and workflow-free** — no phase names, no step summaries
+1. **Description ≤ 300 chars (aim for 250) and workflow-free** — no phase names, no step
+   summaries, no argument list (`argument-hint` carries it). Every description is loaded into
+   every session, and past the listing budget Claude Code drops descriptions altogether
 2. **No duplication** — same instruction does not appear in both SKILL.md and references/
 3. **Heavy data offloaded** — static tables, templates, or examples > 50 lines live in references/
 4. **Rules are absolute** — `"Never X"` not `"Try to avoid X"` or `"Consider X"`
@@ -242,7 +246,7 @@ compact what is genuinely redundant, keep everything that earns its place.
 
 | Where the change lives | Plugin to bump | Marketplace source |
 |---|---|---|
-| `ck-code/skills\|agents\|references/` | `ck-code/.claude-plugin/plugin.json` | local `"./"` — no ref |
+| `ck-code/skills\|agents\|references\|workflows\|scripts\|hooks/` | `ck-code/.claude-plugin/plugin.json` | local `"./"` — no ref |
 | `ck-code-lite/skills\|agents\|references/` | `ck-code-lite/.claude-plugin/plugin.json` | github — **ref must be bumped** |
 | `ck-tools/skills\|agents\|references/` | `ck-tools/.claude-plugin/plugin.json` | github — **ref must be bumped** |
 | `ck-oneshot/skills\|agents\|references\|workflows/` | `ck-oneshot/.claude-plugin/plugin.json` | github — **ref must be bumped** |
@@ -252,10 +256,15 @@ compact what is genuinely redundant, keep everything that earns its place.
 |---|---|
 | New skill or agent | minor (X.**Y+1**.0) |
 | Update to existing skill/agent | patch (X.Y.**Z+1**) |
+| LTS release (a marketplace-wide clean-up, all five plugins together) | minor |
+
+**LTS release** — the CHANGELOG heading is `## [X.Y.Z] — YYYY-MM-DD (LTS)` and the GitHub
+Release title `vX.Y.Z (LTS)`; the tag stays `vX.Y.Z`. Release `ck-code` last, since its
+commit also carries the four marketplace refs.
 
 Read the current version before bumping:
 ```bash
-grep '"version"' /Users/admin/Dev/ck-claude-plugins/<plugin>/.claude-plugin/plugin.json
+grep '"version"' <plugin>/.claude-plugin/plugin.json
 ```
 
 ### 4.2 Commit Feature
@@ -263,8 +272,8 @@ grep '"version"' /Users/admin/Dev/ck-claude-plugins/<plugin>/.claude-plugin/plug
 Stage only the changed skill/agent files:
 
 ```bash
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> add skills/<name>/ # or agents/<name>.md
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> commit -m "<type>(<name>): <description>"
+git -C <plugin> add skills/<name>/ # or agents/<name>.md
+git -C <plugin> commit -m "<type>(<name>): <description>"
 ```
 
 Conventional types: `feat` (new), `fix` (bugfix/correction), `docs` (docs-only),
@@ -276,8 +285,8 @@ for examples.
 Edit `<plugin>/.claude-plugin/plugin.json` — increment `"version"` to `X.Y.Z`.
 
 ```bash
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> add .claude-plugin/plugin.json
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> commit -m "chore(release): bump version to X.Y.Z"
+git -C <plugin> add .claude-plugin/plugin.json
+git -C <plugin> commit -m "chore(release): bump version to X.Y.Z"
 ```
 
 ### 4.3.2 Update CHANGELOG.md
@@ -299,8 +308,8 @@ Use the same date as today. Match the section header to the change type:
 - `Fixed` — bug correction
 
 ```bash
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> add CHANGELOG.md
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> commit -m "chore(release): update CHANGELOG for vX.Y.Z"
+git -C <plugin> add CHANGELOG.md
+git -C <plugin> commit -m "chore(release): update CHANGELOG for vX.Y.Z"
 ```
 
 ### 4.3.3 Update README (if documentation is missing)
@@ -309,7 +318,7 @@ Read `<plugin>/README.md` and check whether the new or changed skill/agent is
 documented (look for its name in the Skills section):
 
 ```bash
-grep -n "<skill-name>" /Users/admin/Dev/ck-claude-plugins/<plugin>/README.md
+grep -n "<skill-name>" <plugin>/README.md
 ```
 
 - **Entry found** — verify the description matches what the skill now does; update it if stale.
@@ -319,8 +328,8 @@ grep -n "<skill-name>" /Users/admin/Dev/ck-claude-plugins/<plugin>/README.md
 Stage and commit in the same repo as the skill:
 
 ```bash
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> add README.md
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> commit -m "docs(<name>): update README entry"
+git -C <plugin> add README.md
+git -C <plugin> commit -m "docs(<name>): update README entry"
 ```
 
 Skip this step only when the skill is an internal/tooling skill with no end-user
@@ -329,8 +338,8 @@ surface (e.g., a references-only update).
 ### 4.4 Tag, Push, and Release
 
 ```bash
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> tag vX.Y.Z
-git -C /Users/admin/Dev/ck-claude-plugins/<plugin> push origin main --tags
+git -C <plugin> tag vX.Y.Z
+git -C <plugin> push origin main --tags
 ```
 
 Create the GitHub Release (a tag alone is not visible in the marketplace):
@@ -362,16 +371,16 @@ is public: a ref pushed ahead of its tag points at nothing and breaks `/plugin i
 for every user until the tag lands.
 
 ```bash
-grep -A4 '"name": "<plugin>"' /Users/admin/Dev/ck-claude-plugins/ck-code/.claude-plugin/marketplace.json
+grep -A4 '"name": "<plugin>"' ck-code/.claude-plugin/marketplace.json
 ```
 
 Edit the `"ref"` field for that plugin's entry to `"vX.Y.Z"`, then commit to the ck-code
 repo — the marketplace file lives there regardless of which plugin was released:
 
 ```bash
-git -C /Users/admin/Dev/ck-claude-plugins/ck-code add .claude-plugin/marketplace.json
-git -C /Users/admin/Dev/ck-claude-plugins/ck-code commit -m "chore(release): update <plugin> ref to vX.Y.Z in marketplace"
-git -C /Users/admin/Dev/ck-claude-plugins/ck-code push origin main
+git -C ck-code add .claude-plugin/marketplace.json
+git -C ck-code commit -m "chore(release): update <plugin> ref to vX.Y.Z in marketplace"
+git -C ck-code push origin main
 ```
 
 Confirm the published manifest serves the new ref:
@@ -394,9 +403,9 @@ plugin. A release is **not done** until the site matches it:
 3. Commit and push in this repo:
 
 ```bash
-git -C /Users/admin/Dev/ck-claude-plugins add site/
-git -C /Users/admin/Dev/ck-claude-plugins commit -m "docs(site): sync <plugin> to X.Y.Z — <change>"
-git -C /Users/admin/Dev/ck-claude-plugins push origin main
+git add site/
+git commit -m "docs(site): sync <plugin> to X.Y.Z — <change>"
+git push origin main
 ```
 
 The changelog page reads the plugins' CHANGELOGs at run time and `sitemap.xml` `lastmod` is
