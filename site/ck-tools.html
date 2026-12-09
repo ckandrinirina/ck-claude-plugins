@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "3.3.1",
+      "softwareVersion": "3.4.0",
       "dateModified": "2026-10-16",
       "isAccessibleForFree": true,
       "offers": {
@@ -209,6 +209,13 @@
             </div>
           </article>
           <article class="skill reveal">
+            <div class="skill__top"><span class="skill__name">spec</span><span class="skill__when">// when: your idea is still vague and you want to think it through before the architecture</span></div>
+            <p>A product partner before <code>architect</code>. Confirms the problem and the users first, then suggests what you have not thought of — table stakes, differentiators, risks, simpler paths, edge cases — for you to pick, cuts the first version to size and writes <code>docs/spec.md</code>: requirements with Given/When/Then criteria, journeys, data, interfaces and out of scope, with no stack and no code. Hands it to <code>/ck-tools:architect docs/spec.md</code>, which takes it as settled and asks only the technical questions.</p>
+            <div class="snippet"><code><span class="pr">$</span> /ck-tools:spec "an app for my choir's rehearsals"</code>
+              <button class="copy-btn" data-copy='/ck-tools:spec "an app for my choir&#39;s rehearsals"' aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+          </article>
+          <article class="skill reveal">
             <div class="skill__top"><span class="skill__name">architect</span><span class="skill__when">// when: you have an idea or rough notes and want a spec and architecture a builder can run</span></div>
             <p>Turns an idea, notes or existing docs into <code>docs/spec.md</code> — requirement IDs with Given/When/Then criteria, typed entities, interfaces, key journeys, out of scope — and <code>docs/architecture.md</code> — a stack with versions looked up in the registries, components, data model, typed contracts, security, testing and decisions with reasons. At most two question rounds, then a 100-point readiness audit that fixes the gaps before it prints the <code>/ck-oneshot:shot</code> line. <code>--review</code> audits and fixes docs you already have.</p>
             <div class="snippet"><code><span class="pr">$</span> /ck-tools:architect "a booking app for small gyms"</code>
@@ -316,6 +323,7 @@
               <tr><td><code>/ck-tools:review-guide</code></td><td>Guided, resumable review of a large PR, branch, commit range or <code>--staged</code> diff in small ordered steps. Flags: <code>--resume</code>, <code>--lang</code>.</td></tr>
               <tr><td><code>/ck-tools:understand</code></td><td>Explain a file, codebase, spec, diff, error, config, command or concept step by step, in your language. Flags: <code>--quick</code>, <code>--deep</code>, <code>--lang</code>.</td></tr>
               <tr><td><code>/ck-tools:pentest</code></td><td>Attack, prove and fix the security holes in the current repo's app, against a local app or a staging host you confirm. Flags: <code>--report-only</code>, <code>--fix</code>, <code>--resume</code>, <code>--class &lt;name&gt;</code>.</td></tr>
+              <tr><td><code>/ck-tools:spec</code></td><td>Talk an idea through — problem, users, suggestions to pick, first-version scope — and write <code>docs/spec.md</code>, then print the <code>/ck-tools:architect</code> hand-off. Accepts an idea or notes paths.</td></tr>
               <tr><td><code>/ck-tools:architect</code></td><td>Write a build-ready <code>docs/spec.md</code> and <code>docs/architecture.md</code> from an idea or existing docs, audit them for readiness and fix the gaps, then print the <code>/ck-oneshot:shot</code> hand-off. Flags: <code>--review</code>, <code>--yes</code>.</td></tr>
               <tr><td><code>/ck-tools:design-brief</code></td><td>Write a Claude Design brief from the specs found in the repo (or the paths or idea you give), copy it to the clipboard and print the <code>/ck-oneshot:shot</code> hand-off. Flag: <code>--yes</code>.</td></tr>
               <tr><td><code>/ck-tools:social</code></td><td>Plan, write, film and publish posts on LinkedIn, Facebook, X, Instagram and TikTok, with a history, engagement tracking, clean-up and a daily routine. Modes: <code>plan</code>, <code>write</code>, <code>video</code>, <code>publish</code>, <code>track</code>, <code>clean</code>, <code>schedule</code>.</td></tr>
