@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "3.1.0",
+      "softwareVersion": "3.2.0",
       "dateModified": "2026-10-16",
       "isAccessibleForFree": true,
       "offers": {
@@ -216,6 +216,20 @@
             </div>
           </article>
           <article class="skill reveal">
+            <div class="skill__top"><span class="skill__name">social</span><span class="skill__when">// when: your product needs regular posts on LinkedIn, Facebook, X, Instagram or TikTok</span></div>
+            <p>Plans a posting calendar per campaign, writes each post per network and language (Malagasy included), renders a short video and cover from an HTML scene with <code>ck-social-render</code>, and publishes through the browser you are signed in to. Keeps a three-line history in <code>_ck-social/</code> so nothing repeats, reads how posts did, proposes outdated posts to remove, and can prepare the day's post every morning. Learns your style from each correction. Never publishes, comments or deletes without your yes for that post.</p>
+            <div class="snippet"><code><span class="pr">$</span> /ck-tools:social plan</code>
+              <button class="copy-btn" data-copy='/ck-tools:social plan' aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+          </article>
+          <article class="skill reveal">
+            <div class="skill__top"><span class="skill__name">malagasy</span><span class="skill__when">// when: you write, check or translate Malagasy, for anything</span></div>
+            <p>Corrects and improves Malagasy text — spelling, grammar, natural phrasing, tech terms — against the open <a href="https://github.com/ckandrinirina/malagasy-library">malagasy-library</a> (CC BY-SA 4.0) and real sources for doubtful words. Every correction you make becomes a logged fix, a dictionary row or a rule, synced to GitHub on your yes with <code>ck-mg</code>, so the library grows with use and stays open to everyone.</p>
+            <div class="snippet"><code><span class="pr">$</span> /ck-tools:malagasy check post.mg.md</code>
+              <button class="copy-btn" data-copy='/ck-tools:malagasy check post.mg.md' aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+          </article>
+          <article class="skill reveal">
             <div class="skill__top"><span class="skill__name">design-brief</span><span class="skill__when">// when: the specs are written and the UI should be designed first</span></div>
             <p>Finds the specs already in the repo — PRD, spec, idea, architecture notes, BMAD or ck-code docs — confirms what it understood in one question round and writes <code>docs/design-brief.md</code>, a prompt to paste into Claude Design. Then prints the <code>/ck-oneshot:shot</code> line that builds from the finished design link.</p>
             <div class="snippet"><code><span class="pr">$</span> /ck-tools:design-brief docs/prd.md</code>
@@ -297,6 +311,8 @@
               <tr><td><code>/ck-tools:pentest</code></td><td>Attack, prove and fix the security holes in the current repo's app, against a local app or a staging host you confirm. Flags: <code>--report-only</code>, <code>--fix</code>, <code>--resume</code>, <code>--class &lt;name&gt;</code>.</td></tr>
               <tr><td><code>/ck-tools:architect</code></td><td>Write a build-ready <code>docs/spec.md</code> and <code>docs/architecture.md</code> from an idea or existing docs, audit them for readiness and fix the gaps, then print the <code>/ck-oneshot:shot</code> hand-off. Flags: <code>--review</code>, <code>--yes</code>.</td></tr>
               <tr><td><code>/ck-tools:design-brief</code></td><td>Write a Claude Design brief from the specs found in the repo (or the paths or idea you give), copy it to the clipboard and print the <code>/ck-oneshot:shot</code> hand-off. Flag: <code>--yes</code>.</td></tr>
+              <tr><td><code>/ck-tools:social</code></td><td>Plan, write, film and publish posts on LinkedIn, Facebook, X, Instagram and TikTok, with a history, engagement tracking, clean-up and a daily routine. Modes: <code>plan</code>, <code>write</code>, <code>video</code>, <code>publish</code>, <code>track</code>, <code>clean</code>, <code>schedule</code>.</td></tr>
+              <tr><td><code>/ck-tools:malagasy</code></td><td>Check, correct and translate Malagasy against the open malagasy-library, and remember every correction. Modes: <code>check</code>, <code>translate</code>, <code>learn</code>, <code>term</code>, <code>sync</code>.</td></tr>
             </tbody>
           </table>
         </div>
