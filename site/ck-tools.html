@@ -223,6 +223,13 @@
             </div>
           </article>
           <article class="skill reveal">
+            <div class="skill__top"><span class="skill__name">demo</span><span class="skill__when">// when: you want a demo video of your app, or want it tried like a real user</span></div>
+            <p>Lists the finished features from your own plan (ck-code stories, ck-code-lite tasks, a ck-oneshot run, or the README and routes), plays each one in a headless browser the way a person does, and records one video with a chapter per feature. A step fails where a person would be stuck, so the report names what is broken, with a screenshot. Recordings stay in <code>_ck-demo/</code>, out of git, and every run ends by asking whether to keep or delete the video.</p>
+            <div class="snippet"><code><span class="pr">$</span> /ck-tools:demo</code>
+              <button class="copy-btn" data-copy='/ck-tools:demo' aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+          </article>
+          <article class="skill reveal">
             <div class="skill__top"><span class="skill__name">malagasy</span><span class="skill__when">// when: you write, check or translate Malagasy, for anything</span></div>
             <p>Corrects and improves Malagasy text — spelling, grammar, natural phrasing, tech terms — against the open <a href="https://github.com/ckandrinirina/malagasy-library">malagasy-library</a> (CC BY-SA 4.0) and real sources for doubtful words. Every correction you make becomes a logged fix, a dictionary row or a rule, synced to GitHub on your yes with <code>ck-mg</code>, so the library grows with use and stays open to everyone.</p>
             <div class="snippet"><code><span class="pr">$</span> /ck-tools:malagasy check post.mg.md</code>
