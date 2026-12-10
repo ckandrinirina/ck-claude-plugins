@@ -266,6 +266,18 @@ check_layout_const() {
   fi
 }
 
+# A load-time command (!`…`) holding a command substitution: Claude Code cannot check quoted
+# "$(…)" before running it and refuses, so the skill never loads (ck-code#4, 20 skills). Put
+# the logic in a bin/ script and inject one plain call.
+check_injections() {
+  local plugin="$1" bad
+  bad=$(grep -nE '(^|[[:space:]])!`[^`]*\$\(' "$plugin"/skills/*/SKILL.md 2>/dev/null | cut -d: -f1,2)
+  if [ -n "$bad" ]; then
+    row "injections" "\$(…) in a load-time command — the skill will not load" ERROR
+    printf '%s\n' "$bad" | sed 's/^/                  ✗ /'
+  else row "injections" "load-time commands are plain calls" OK; fi
+}
+
 # A marketplace ref that lags the plugin's own version serves users an old release.
 check_marketplace_ref() {
   local plugin="$1" version ref
@@ -660,6 +672,7 @@ for plugin in "${PLUGINS[@]}"; do
   check_shell          "$plugin"
   check_json           "$plugin"
   check_layout_const   "$plugin"
+  check_injections     "$plugin"
   check_marketplace_ref "$plugin"
   check_bin            "$plugin"
   check_hook_scripts   "$plugin"
