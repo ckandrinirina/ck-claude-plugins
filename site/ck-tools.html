@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "3.4.1",
+      "softwareVersion": "3.5.0",
       "dateModified": "2026-10-16",
       "isAccessibleForFree": true,
       "offers": {
@@ -140,7 +140,7 @@
     <section class="section section--tight" id="skills">
       <div class="wrap">
         <div class="shead reveal">
-          <span class="eyebrow">Seven skills</span>
+          <span class="eyebrow">19 skills</span>
           <h2>Composable, audit-trail-first utilities</h2>
           <p>Works with Go, Node, Python, Rust, Java and more. Skills detect your package manager, framework and conventions before acting, and ask before touching anything remote.</p>
         </div>
@@ -251,6 +251,13 @@
             </div>
           </article>
           <article class="skill reveal">
+            <div class="skill__top"><span class="skill__name">guide-pdf</span><span class="skill__when">// when: the spec is written and people who never read specs must understand it</span></div>
+            <p>Turns <code>docs/spec.md</code> into an illustrated landscape PDF: who does what, the journey as a numbered flow, phone and desktop mockups, where the money goes, who sees which personal data, and what happens when things go wrong. One concrete example runs through every page, each role keeps its colour, and a page that does not apply is skipped. Nothing is invented: example amounts and assumed defaults are marked. <code>ck-guide-render</code> refuses to export a page with cut or overlapping text. Run it again after a spec change and only the affected pages change.</p>
+            <div class="snippet"><code><span class="pr">$</span> /ck-tools:guide-pdf docs/spec.md</code>
+              <button class="copy-btn" data-copy='/ck-tools:guide-pdf docs/spec.md' aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+          </article>
+          <article class="skill reveal">
             <div class="skill__top"><span class="skill__name">pentest</span><span class="skill__when">// when: you want your app attacked before a real attacker does it</span></div>
             <p>Hacks your own web app or API the way an attacker would. It maps the attack surface from the code and sends one hunter agent per OWASP class: access control, injection, XSS, auth, secrets, SSRF, files, misconfiguration, business logic, dependencies and LLM prompt injection. It proves each hole with a safe proof of concept against a local app or a staging host you confirm, never production. Then it fixes each hole test-first and re-runs the exploit to show it is closed. The report stays in a git-excluded <code>.ck-pentest/</code>.</p>
             <div class="snippet"><code><span class="pr">$</span> /ck-tools:pentest http://localhost:3000</code>
@@ -326,6 +333,7 @@
               <tr><td><code>/ck-tools:spec</code></td><td>Talk an idea through — problem, users, suggestions to pick, first-version scope — and write <code>docs/spec.md</code>, then print the <code>/ck-tools:architect</code> hand-off. Accepts an idea or notes paths.</td></tr>
               <tr><td><code>/ck-tools:architect</code></td><td>Write a build-ready <code>docs/spec.md</code> and <code>docs/architecture.md</code> from an idea or existing docs, audit them for readiness and fix the gaps, then print the <code>/ck-oneshot:shot</code> hand-off. Flags: <code>--review</code>, <code>--yes</code>.</td></tr>
               <tr><td><code>/ck-tools:design-brief</code></td><td>Write a Claude Design brief from the specs found in the repo (or the paths or idea you give), copy it to the clipboard and print the <code>/ck-oneshot:shot</code> hand-off. Flag: <code>--yes</code>.</td></tr>
+              <tr><td><code>/ck-tools:guide-pdf</code></td><td>Turn a product spec into an illustrated PDF guide anyone can understand, <code>docs/guide.pdf</code>, and update it when the spec changes. Accepts a spec path. Flag: <code>--lang</code>.</td></tr>
               <tr><td><code>/ck-tools:social</code></td><td>Plan, write, film and publish posts on LinkedIn, Facebook, X, Instagram and TikTok, with a history, engagement tracking, clean-up and a daily routine. Modes: <code>plan</code>, <code>write</code>, <code>video</code>, <code>publish</code>, <code>track</code>, <code>clean</code>, <code>schedule</code>.</td></tr>
               <tr><td><code>/ck-tools:malagasy</code></td><td>Check, correct and translate Malagasy against the open malagasy-library, and remember every correction. Modes: <code>check</code>, <code>translate</code>, <code>learn</code>, <code>term</code>, <code>sync</code>.</td></tr>
             </tbody>
