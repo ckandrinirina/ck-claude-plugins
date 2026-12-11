@@ -518,10 +518,11 @@ check_shared_reporter() {
 }
 
 # Mod files kept word for word across plugins: the update-check row in all three, the look
-# (theme + flat glyphs) in ck-code and ck-code-lite. A fix landed in one copy only is a drift.
+# (theme + flat glyphs) and the permission notes (ask.ts) in ck-code and ck-code-lite, the
+# compaction rule (compact.ts) in those two and ck-oneshot. A fix landed in one copy only is a drift.
 check_shared_mods() {
   local plugin="$1" f p mine
-  for f in update.tsx theme.ts look.tsx; do
+  for f in update.tsx theme.ts look.tsx compact.ts ask.ts; do
     mine="$plugin/hooks/mod/$f"
     [ -f "$mine" ] || continue
     for p in ck-code ck-code-lite ck-tools ck-oneshot ck-unity; do
