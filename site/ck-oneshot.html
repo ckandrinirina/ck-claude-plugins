@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "2.2.2",
+      "softwareVersion": "2.3.0",
       "dateModified": "2026-11-27",
       "isAccessibleForFree": true,
       "offers": {
@@ -231,6 +231,7 @@
           <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>A small orchestrator on long runs</h3><p>The main session only dispatches, verifies and commits. Documents, the blueprint, unit briefs and verdicts live in files that agents read. Each prompt is two lines, and <code>ck-shot verdicts</code> shows only what needs action.</p></div>
           <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Builders cannot run commands</h3><p>No Bash means no half-installed dependencies and no fight over the lockfile. Builders return <code>deps_needed</code> and <code>contract_requests</code>, and the orchestrator applies them between waves.</p></div>
           <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Every error names its unit</h3><p>Every verify error names a file, and every file names its unit, so a failure goes to that unit&rsquo;s <code>fixer</code> and not to a general retry.</p></div>
+          <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v12M6 9a9 9 0 0 0 9 9"/></svg></div><h3>Sub-sessions lose nothing</h3><p>Side sessions the desktop app starts during a run are brought back at its end: finished work is merged into your branch and tested, then the session is archived. <code>ck-shot-sub</code> first proves that every commit landed and no file is unsaved. A conflict, an open PR or a session still working keeps it open, with the reason.</p></div>
         </div>
       </div>
     </section>
