@@ -143,7 +143,7 @@
           "name": "How does ck-code keep AI-written code correct?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every story is built test-first: a failing test, then the minimum code, then a refactor, with SOLID checks, a review of every criterion, and a background run of every test the change can reach, traced through its imports, so nobody waits for it. Before a feature is promoted, /ck-code:verify walks a person through a manual test checklist that resumes where they stopped, and hands any issue to /ck-code:fix."
+            "text": "Every story is built test-first: a failing test, then the minimum code, then a refactor, with SOLID checks, a review of every criterion, and a background run of every test the change can reach, traced through its imports, so nobody waits for it. Before a feature is promoted, /ck-code:verify walks a person through a test checklist that resumes where they stopped, or with --auto tests it in a browser and fixes what fails, and hands any issue to /ck-code:fix."
           }
         }
       ]
@@ -439,7 +439,7 @@
           <div class="step"><div class="step__n">2</div><div class="step__b"><code>/ck-code:team</code><p>Create the expert &amp; language-guide skills your stack needs.</p></div></div>
           <div class="step"><div class="step__n">3</div><div class="step__b"><code>/ck-code:plan</code><p>Break the architecture into epics and sized stories, and pick once whether PRs go per story, per epic or per plan.</p></div></div>
           <div class="step"><div class="step__n">4</div><div class="step__b"><code>/ck-code:build</code><p>Implement the next story with TDD and the built-in QA loop.</p></div></div>
-          <div class="step"><div class="step__n">5</div><div class="step__b"><code>/ck-code:verify</code><p>Hand-test the assembled feature from a checklist, or let <code>--auto</code> run the backend checks; issues go straight to <code>fix</code>.</p></div></div>
+          <div class="step"><div class="step__n">5</div><div class="step__b"><code>/ck-code:verify</code><p>Hand-test the assembled feature from a checklist, or let <code>--auto</code> test it in a browser, then fix and retest every issue it finds.</p></div></div>
           <div class="step"><div class="step__n">6</div><div class="step__b"><code>/ck-code:ship</code><p>Commit with conventional commits, open a PR, update the Issue and move the card.</p></div></div>
           <div class="step"><div class="step__n">7</div><div class="step__b"><code>/ck-code:track</code><p>See what is ready, what is in review, and what actually reached the trunk.</p></div></div>
         </div>
@@ -464,7 +464,7 @@
           <details class="reveal"><summary>Should I use ck-code, ck-code-lite, ck-oneshot, ck-tools or ck-unity?</summary><p>Use ck-code for features and products that deserve architecture docs, epics, parallel builds and GitHub tracking. Use ck-code-lite to ship a small app or prototype fast with five skills and two files. Use ck-oneshot to build the first version of a new project from your documents in one run; it hands over to ck-code-lite. Use ck-tools alongside any of them, or on any repository, for commits, pull requests, dependency upgrades, issues and releases. In a Unity project, add ck-unity alongside any workflow plugin: it gives them headless test and compile commands and keeps Claude's hands off scenes, prefabs and .meta files.</p></details>
           <details class="reveal"><summary>Are the plugins free?</summary><p>Yes. All five plugins are free to install and use under a proprietary license: modifying or redistributing them needs written permission. You only need Claude Code; the gh CLI is needed for GitHub Issue features.</p></details>
           <details class="reveal"><summary>Does ck-code work on an existing codebase?</summary><p>Yes. /ck-code:init sets ck-code up on an existing codebase without a spec: it checks the tools ck-code needs, then reads your docs and code and writes the architecture as built. After that, ck-code scopes each new feature against that architecture and generates only the new epics and stories. A ck-code-lite project upgrades to ck-code with /ck-code:migrate.</p></details>
-          <details class="reveal"><summary>How does ck-code keep AI-written code correct?</summary><p>Every story is built test-first: a failing test, then the minimum code, then a refactor, with SOLID checks, a review of every criterion, and a background run of every test the change can reach, traced through its imports, so nobody waits for it. Before a feature is promoted, /ck-code:verify walks a person through a manual test checklist that resumes where they stopped, and hands any issue to /ck-code:fix.</p></details>
+          <details class="reveal"><summary>How does ck-code keep AI-written code correct?</summary><p>Every story is built test-first: a failing test, then the minimum code, then a refactor, with SOLID checks, a review of every criterion, and a background run of every test the change can reach, traced through its imports, so nobody waits for it. Before a feature is promoted, /ck-code:verify walks a person through a test checklist that resumes where they stopped, or with --auto tests it in a browser and fixes what fails, and hands any issue to /ck-code:fix.</p></details>
         </div>
       </div>
     </section>
