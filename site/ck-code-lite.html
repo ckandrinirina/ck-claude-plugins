@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "2.4.1",
+      "softwareVersion": "2.4.2",
       "dateModified": "2026-10-16",
       "isAccessibleForFree": true,
       "offers": {
@@ -162,7 +162,7 @@
 
           <article class="skill reveal">
             <div class="skill__top"><span class="skill__name">build</span><span class="skill__when">// when: implementing one task end to end</span></div>
-            <p>Picks the next ready task, asks its one round of questions, then runs the loop: a failing test for every criterion with logic (static UI, copy and wiring are checked by review instead), the minimum code to pass — and no test file ever runs twice on the same code — a bounded cleanup, a review with the tests running in the background, and a manual-test gate. No implementation file is created until a test run has been <em>observed</em> failing. A cosmetic task (a label, copy, a style) takes the lighter QUICK route on its own, with the same checks; <code>--full</code> opts out.</p>
+            <p>Picks the next ready task, asks its one round of questions, then runs the loop: a failing test for every criterion with logic (static UI, copy and wiring are checked by review instead), the minimum code to pass — and no test file ever runs twice on the same code — a bounded cleanup, a review that also refuses code repeating what the project already has, with the tests running in the background, and a manual-test gate. No implementation file is created until a test run has been <em>observed</em> failing. A cosmetic task (a label, copy, a style) takes the lighter QUICK route on its own, with the same checks; <code>--full</code> opts out.</p>
             <div class="snippet"><code><span class="pr">$</span> /ck-code-lite:build T-02</code>
               <button class="copy-btn" data-copy="/ck-code-lite:build T-02" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
             </div>

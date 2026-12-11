@@ -44,7 +44,7 @@
       "applicationSubCategory": "Claude Code plugin",
       "operatingSystem": "macOS, Linux, Windows (Claude Code CLI, IDE and desktop)",
       "softwareRequirements": "Claude Code",
-      "softwareVersion": "2.2.1",
+      "softwareVersion": "2.2.2",
       "dateModified": "2026-11-27",
       "isAccessibleForFree": true,
       "offers": {
@@ -226,7 +226,7 @@
           <p>Parallel builders break each other in a few predictable ways. The blueprint closes each of them before the first builder starts.</p>
         </div>
         <div class="fgrid">
-          <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>Contracts are code before builders start</h3><p>Builders never negotiate: every name two units share &mdash; types, schema, routes, env, props &mdash; is decided in the blueprint and written as code in wave 0.</p></div>
+          <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>Contracts are code before builders start</h3><p>Builders never negotiate: every name two units share &mdash; types, schema, routes, env, props &mdash; is decided in the blueprint and written as code in wave 0, helpers two units need included. Builders search for existing code before adding their own.</p></div>
           <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>One owner per file</h3><p>Each file has exactly one owning unit. <code>ck-shot owners</code> refuses the blueprint otherwise, so two builders never write the same file.</p></div>
           <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>A small orchestrator on long runs</h3><p>The main session only dispatches, verifies and commits. Documents, the blueprint, unit briefs and verdicts live in files that agents read. Each prompt is two lines, and <code>ck-shot verdicts</code> shows only what needs action.</p></div>
           <div class="fcard reveal"><div class="fcard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Builders cannot run commands</h3><p>No Bash means no half-installed dependencies and no fight over the lockfile. Builders return <code>deps_needed</code> and <code>contract_requests</code>, and the orchestrator applies them between waves.</p></div>
@@ -293,7 +293,7 @@
             <thead><tr><th>Phase</th><th>What happens</th></tr></thead>
             <tbody>
               <tr><td>Start</td><td>Refuses a ck-code project, a dirty tree or a live run. A ck-code-lite project keeps its <code>_ck-code-lite/tasks/PLAN.md</code>; any other repo gets a run plan. A new <code>ck-oneshot/issues-&lt;date&gt;</code> branch when you are on the default branch.</td></tr>
-              <tr><td>Triage</td><td>One Haiku <code>issue-scout</code> per issue, all at once: kind, verdict (<code>ready</code>, <code>needs-info</code>, <code>too-big</code>, <code>duplicate</code>, <code>not-code</code>, <code>sensitive</code>), files, acceptance criteria, model tier.</td></tr>
+              <tr><td>Triage</td><td>One Haiku <code>issue-scout</code> per issue, all at once: kind, verdict (<code>ready</code>, <code>needs-info</code>, <code>too-big</code>, <code>duplicate</code>, <code>not-code</code>, <code>sensitive</code>), files, existing code to reuse, acceptance criteria, model tier.</td></tr>
               <tr><td>Gate</td><td>The one question: the issue table, plus which <code>sensitive</code> issues to build. Two issues on the same file go to different waves.</td></tr>
               <tr><td>Baseline</td><td>Install, typecheck, build, lint and the project&rsquo;s own tests before any change &mdash; what already fails shows as <code>KNOWN</code> later and is never blamed on the fixes.</td></tr>
               <tr><td>Waves</td><td>The same no-Bash builders, a regression unit test for each logic fix, a verify with tests after each wave, fixers for new errors only, one commit per wave naming the issues. With a cached Claude Design, every UI fix follows its cards and a card review runs at the end; an issue that contradicts the design is built only when you tick it.</td></tr>
