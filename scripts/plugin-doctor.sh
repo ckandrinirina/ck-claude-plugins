@@ -517,6 +517,16 @@ check_shared_reporter() {
   row "shared copy" "bug reporter identical in every plugin" OK
 }
 
+# The sub-session script (land, check, guide, hook) is one file in the three builders.
+check_shared_sub() {
+  local plugin="$1" f
+  case "$plugin" in ck-code|ck-code-lite|ck-oneshot) ;; *) return 0 ;; esac
+  for f in ck-code-lite/bin/ck-lite-sub ck-oneshot/bin/ck-shot-sub; do
+    [ ! -d "${f%%/*}" ] || cmp -s ck-code/scripts/ck-sub.sh "$f" || { row "shared copy" "sub-session script differs: ck-code/scripts/ck-sub.sh and $f" ERROR; return 0; }
+  done
+  row "shared copy" "sub-session script identical in the three builders" OK
+}
+
 # Mod files kept word for word across plugins: the update-check row in all three, the look
 # (theme + flat glyphs) and the permission notes (ask.ts) in ck-code and ck-code-lite, the
 # compaction rule (compact.ts) in those two and ck-oneshot. A fix landed in one copy only is a drift.
@@ -683,6 +693,7 @@ for plugin in "${PLUGINS[@]}"; do
   check_skill_interop  "$plugin"
   check_shared_copies  "$plugin"
   check_shared_reporter "$plugin"
+  check_shared_sub "$plugin"
   check_shared_mods    "$plugin"
   check_shared_plan    "$plugin"
   check_shared_brief   "$plugin"
